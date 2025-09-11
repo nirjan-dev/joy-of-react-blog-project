@@ -1,7 +1,7 @@
 'use client';
 import React from 'react';
 import clsx from 'clsx';
-
+import {motion, LayoutGroup} from 'framer-motion'
 import { range } from '@/utils';
 import Card from '@/components/Card';
 import SliderControl from '@/components/SliderControl';
@@ -22,6 +22,8 @@ function DivisionGroupsDemo({
     numOfItems / numOfGroups
   );
 
+  const totalInGroups = numOfGroups * numOfItemsPerGroup
+
   const remainder = includeRemainderArea
     ? numOfItems % numOfGroups
     : null;
@@ -38,7 +40,10 @@ function DivisionGroupsDemo({
           gridTemplateRows: '1fr 1fr',
         };
 
+  const id = React.useId()
+
   return (
+   <LayoutGroup>
     <Card as="section" className={styles.wrapper}>
       <header className={styles.header}>
         <SliderControl
@@ -62,11 +67,14 @@ function DivisionGroupsDemo({
           {range(numOfGroups).map((groupIndex) => (
             <div key={groupIndex} className={styles.group}>
               {range(numOfItemsPerGroup).map((index) => {
+                const totalInPreviousGroup = groupIndex * numOfItemsPerGroup
+                const layoutId = `${id}-${index + totalInPreviousGroup}`
                 return (
-                  <div
-                    key={index}
+                  <motion.div
+                    key={layoutId}
+                    layoutId={layoutId}
                     className={styles.item}
-                  />
+                    />
                 );
               })}
             </div>
@@ -80,9 +88,13 @@ function DivisionGroupsDemo({
             Remainder Area
           </p>
 
-          {range(remainder).map((index) => {
+          {range(totalInGroups, numOfItems).reverse().map((index) => {
+
+            const layoutId = `${id}-${index}`
+
             return (
-              <div key={index} className={styles.item} />
+              <motion.div key={layoutId} layoutId={layoutId} className={styles.item}/>
+
             );
           })}
         </div>
@@ -94,6 +106,7 @@ function DivisionGroupsDemo({
         remainder={remainder}
       />
     </Card>
+   </LayoutGroup>
   );
 }
 

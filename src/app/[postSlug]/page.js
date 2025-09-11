@@ -6,6 +6,7 @@ import styles from './postSlug.module.css';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { BLOG_TITLE } from '@/constants';
 import CodeSnippet from '@/components/CodeSnippet/CodeSnippet';
+import dynamic from 'next/dynamic';
 
 
 const getBlogPost = React.cache(async (slug) => {
@@ -27,7 +28,8 @@ const components = {
    <CodeSnippet
     {...props}
    />
-  )
+  ),
+  DivisionGroupsDemo: dynamic(() => import('@/components/DivisionGroupsDemo'))
 }
 
 async function BlogPost({params}) {
