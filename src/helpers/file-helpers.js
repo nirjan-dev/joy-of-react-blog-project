@@ -27,7 +27,6 @@ export async function getBlogPostList() {
 
 export async function loadBlogPost(slug) {
 
-  console.log('getting blog post')
   const rawContent = await readFile(
     `/content/${slug}.mdx`
   );

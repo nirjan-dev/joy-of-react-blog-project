@@ -5,6 +5,7 @@ import {loadBlogPost} from '@/helpers/file-helpers'
 import styles from './postSlug.module.css';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { BLOG_TITLE } from '@/constants';
+import CodeSnippet from '@/components/CodeSnippet/CodeSnippet';
 
 
 const getBlogPost = React.cache(async (slug) => {
@@ -21,6 +22,14 @@ export async function generateMetadata({params}){
   };
 }
 
+const components = {
+  pre: (props) => (
+   <CodeSnippet
+    {...props}
+   />
+  )
+}
+
 async function BlogPost({params}) {
   const {postSlug} = await params
   const {frontmatter, content} = await getBlogPost(postSlug)
@@ -31,7 +40,7 @@ async function BlogPost({params}) {
         publishedOn={frontmatter.publishedOn}
       />
       <div className={styles.page}>
-        <MDXRemote source={content} />
+        <MDXRemote source={content} components={{...components}} />
       </div>
     </article>
   );
