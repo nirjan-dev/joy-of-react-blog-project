@@ -29,7 +29,8 @@ const components = {
     {...props}
    />
   ),
-  DivisionGroupsDemo: dynamic(() => import('@/components/DivisionGroupsDemo'))
+  DivisionGroupsDemo: dynamic(() => import('@/components/DivisionGroupsDemo')),
+  CircularColorsDemo: dynamic(() => import('@/components/CircularColorsDemo'))
 }
 
 async function BlogPost({params}) {

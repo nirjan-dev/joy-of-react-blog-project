@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import clsx from 'clsx';
 import {
@@ -8,6 +9,7 @@ import {
 
 import Card from '@/components/Card';
 import VisuallyHidden from '@/components/VisuallyHidden';
+import {motion} from 'framer-motion'
 
 import styles from './CircularColorsDemo.module.css';
 
@@ -18,12 +20,40 @@ const COLORS = [
 ];
 
 function CircularColorsDemo() {
-  // TODO: This value should increase by 1 every second:
-  const timeElapsed = 0;
+  const [timeElapsed, setTimeElapsed] = React.useState(0);
+  const [isTimerActive, setIsTimerActive] = React.useState(false);
+  const id = React.useId()
 
-  // TODO: This value should cycle through the colors in the
-  // COLORS array:
-  const selectedColor = COLORS[0];
+  React.useEffect(() => {
+    if (!isTimerActive){
+       return
+    }
+
+    const timer = setInterval(() => {
+      setTimeElapsed((lastTimeElapsed) => lastTimeElapsed + 1)
+    }, 1000)
+
+    return () => clearInterval(timer)
+  }, [isTimerActive])
+
+  function handleTogglePlayClick(){
+    setIsTimerActive(!isTimerActive)
+  }
+
+  function handleResetClick(){
+    setIsTimerActive(false)
+    setTimeElapsed(0)
+  }
+
+  function getColor(timeElapsed){
+    const colorIndex = timeElapsed % COLORS.length
+    return COLORS[colorIndex]
+  }
+
+  const selectedColor = getColor(timeElapsed)
+
+  const TogglePlayButtonIcon = isTimerActive ? Pause : Play
+  const TogglePlayButtonText = isTimerActive ? 'Pause' : 'Play'
 
   return (
     <Card as="section" className={styles.wrapper}>
@@ -38,7 +68,8 @@ function CircularColorsDemo() {
               key={index}
             >
               {isSelected && (
-                <div
+                <motion.div
+                layoutId={id}
                   className={
                     styles.selectedColorOutline
                   }
@@ -69,11 +100,11 @@ function CircularColorsDemo() {
           <dd>{timeElapsed}</dd>
         </dl>
         <div className={styles.actions}>
-          <button>
-            <Play />
-            <VisuallyHidden>Play</VisuallyHidden>
+          <button onClick={handleTogglePlayClick}>
+            <TogglePlayButtonIcon />
+            <VisuallyHidden>{TogglePlayButtonText}</VisuallyHidden>
           </button>
-          <button>
+          <button onClick={handleResetClick}>
             <RotateCcw />
             <VisuallyHidden>Reset</VisuallyHidden>
           </button>
