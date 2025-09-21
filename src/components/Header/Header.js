@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import { Rss, Sun, Moon } from "react-feather";
+import { Rss } from "react-feather";
 
 import Logo from "@/components/Logo";
 import VisuallyHidden from "@/components/VisuallyHidden";
@@ -14,7 +14,7 @@ function Header({ theme, className, ...delegated }) {
       <Logo />
 
       <div className={styles.actions}>
-        <button className={styles.action}>
+        <a href="/rss.xml" className={styles.action}>
           <Rss
             size="1.5rem"
             style={{
@@ -23,7 +23,7 @@ function Header({ theme, className, ...delegated }) {
             }}
           />
           <VisuallyHidden>View RSS feed</VisuallyHidden>
-        </button>
+        </a>
         <ThemeToggle theme={theme} />
       </div>
     </header>
